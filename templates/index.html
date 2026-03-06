@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Registro de Visitas </title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:12px;
+width:420px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+label{
+font-weight:bold;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+textarea{
+height:70px;
+resize:none;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#4facfe;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#00c6ff;
+}
+
+.descargar{
+margin-top:10px;
+background:#28a745;
+}
+
+.descargar:hover{
+background:#1e7e34;
+}
+
+.popup{
+position:fixed;
+top:20px;
+right:20px;
+background:#28a745;
+color:white;
+padding:15px 25px;
+border-radius:8px;
+display:none;
+box-shadow:0 5px 10px rgba(0,0,0,0.2);
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="popup" id="popup">
+Registro guardado correctamente ✔
+</div>
+
+<div class="container">
+
+<h2>Registro de Visitas </h2>
+
+<form id="formVisita">
+
+<label>Fecha</label>
+<input type="date" name="fecha" required>
+
+<label>Nombre del visitante</label>
+<input type="text" name="nombre" required>
+
+<label>Motivo de la visita</label>
+<textarea name="motivo" required></textarea>
+
+<label>Solución aplicada</label>
+<textarea name="solucion" required></textarea>
+
+<button type="submit">Guardar Registro</button>
+
+</form>
+
+<br>
+
+<button class="descargar" type="button" onclick="window.location.href='/descargar'">
+Descargar Reporte Excel
+</button>
+
+</div>
+
+<script>
+
+const form = document.getElementById("formVisita");
+
+form.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let datos = new FormData(form);
+
+fetch("/guardar",{
+method:"POST",
+body:datos
+})
+.then(res=>res.json())
+.then(data=>{
+
+let popup = document.getElementById("popup");
+
+popup.style.display="block";
+
+setTimeout(()=>{
+popup.style.display="none";
+},2000);
+
+form.reset();
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
